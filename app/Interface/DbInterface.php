@@ -6,7 +6,7 @@ interface DbInterface{
 
 
 
-    // Métodos da interface para serem utilizados na classe
+    // MÃ©todos da interface para serem utilizados na classe
     
     public function insert($v);
 

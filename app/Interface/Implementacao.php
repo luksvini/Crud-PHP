@@ -4,7 +4,7 @@ namespace App\Interface;
 
 interface Implementacao{
 
-    // Métodos da interface para serem utilizados na classe
+    // MÃ©todos da interface para serem utilizados na classe
     public function cadastrar();
 
     public static function getVagas($where = null, $order = null, $limit = null);

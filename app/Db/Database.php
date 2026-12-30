@@ -20,29 +20,30 @@ class Database implements DbInterface{
     private $table;
     private $connection; 
 
-    // Construtor para criar uma tabela e utilizar o método setConnection
+    // Construtor para criar uma tabela e utilizar o mÃ©todo setConnection
     public function __construct( $table = null){
         $this -> table = $table;
         $this -> setConnection();
         
     }
 
-    // Método responsável por criar uma conexão com o banco de dados
+    // MÃ©todo responsÃ¡vel por criar uma conexÃ£o com o banco de dados
     private function setConnection(){
         try{
-            // Instancia do PDO para criar conexão com o banco
-            $this -> connection = new PDO('mysql:host='.self::HOST.'; dbname='. self::NAME, self::USER, self::PASS);
+            // Instancia do PDO para criar conexÃ£o com o banco
+            $this -> connection = new PDO('mysql:host='.self::HOST.';dbname='. self::NAME.';charset=utf8mb4', self::USER, self::PASS);
 
             // Caso der algum erro
             $this -> connection ->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch(PDOException $e) {
-            // Imprime a mensagem de erro
-            die('Error: '. $e->getMessage());
+            // Registra o erro no log e mostra uma mensagem genÃ©rica (nÃ£o expÃµe detalhes do banco)
+            error_log('Erro de conexÃ£o: '. $e->getMessage());
+            die('NÃ£o foi possÃ­vel conectar ao banco de dados.');
 
         }
     }
 
-    // Método responsável por executar queries dentro do banco de dados
+    // MÃ©todo responsÃ¡vel por executar queries dentro do banco de dados
     public function execute($query, $params = []){
         try{
             // Prepara a query
@@ -56,15 +57,17 @@ class Database implements DbInterface{
 
             // Se der algum erro
         }catch(PDOException $e){
-            die('Error: '. $e->getMessage());
+            // Registra o erro no log e mostra uma mensagem genÃ©rica (nÃ£o expÃµe detalhes do banco)
+            error_log('Erro na query: '. $e->getMessage());
+            die('Erro ao executar a operaÃ§Ã£o no banco de dados.');
         }
 
     }
 
-    // Método responsável por inserir dados no banco
+    // MÃ©todo responsÃ¡vel por inserir dados no banco
     public function insert($v){
         //Dados da query
-        $fields = array_keys($v); // Pega o que tem no array que vem na hora que o método é utilizado
+        $fields = array_keys($v); // Pega o que tem no array que vem na hora que o mÃ©todo Ã© utilizado
         $binds = array_pad([] , count($fields), '?');  
     
         // Monta a query
@@ -79,8 +82,8 @@ class Database implements DbInterface{
     }
 
 
-    // Método responsável por realizar uma consulta no banco
-    public function select($where = null, $order = null, $limit = null, $fields = '*'){
+    // MÃ©todo responsÃ¡vel por realizar uma consulta no banco
+    public function select($where = null, $order = null, $limit = null, $fields = '*', $params = []){
         // Dados da query
         $where = strlen($where) ? 'WHERE '. $where : '';
         $order = strlen($order) ? 'ORDER BY '. $order : '';
@@ -90,39 +93,39 @@ class Database implements DbInterface{
         $query = 'SELECT '.$fields.' FROM '.$this->table.' '.$where.' '.$order.' '.$limit;
         
 
-        // Executa a query
-        return $this->execute($query);
+        // Executa a query (os valores vÃ£o em $params e sÃ£o tratados pelo PDO)
+        return $this->execute($query, $params);
 
     }
 
-    // Método responsável por executar atualizações no banco 
-    public function update($where, $v){
+    // MÃ©todo responsÃ¡vel por executar atualizaÃ§Ãµes no banco 
+    public function update($where, $v, $whereParams = []){
         // Dados da query
-        $fields = array_keys($v); //  Pega o que tem no array que vem na hora que o método é utilizado
+        $fields = array_keys($v); //  Pega o que tem no array que vem na hora que o mÃ©todo Ã© utilizado
 
 
         // Monta a query
         $query = 'UPDATE ' . $this->table . ' SET '.implode('=?,' , $fields).'=? WHERE ' .$where; // implode para inserir as variaveis que contem o array
         
 
-        // Executar a query
-        $this->execute($query, array_values($v));
+        // Executar a query (valores dos campos + valores do WHERE)
+        $this->execute($query, array_merge(array_values($v), $whereParams));
 
         // Retorna verdadeiro
         return true;
 
     }
 
-    // Método responsável por excluir dados do banco 
-    public function delete($where){
+    // MÃ©todo responsÃ¡vel por excluir dados do banco 
+    public function delete($where, $params = []){
 
         // Monta a query
         $query = 'DELETE FROM ' .$this->table . ' WHERE ' .$where;
 
         // Executar a query
-        $this->execute($query);
+        $this->execute($query, $params);
 
-        // Verifica se a tabela está vazia
+        // Verifica se a tabela estÃ¡ vazia
         $queryCheck = 'SELECT COUNT(*) as total FROM ' . $this->table;
         $statement = $this->execute($queryCheck);
         $result = $statement->fetch(PDO::FETCH_ASSOC);

@@ -16,14 +16,14 @@ class Pagination implements PaginationInterface{
     public function __construct($results, $currentPage = 1, $limit =10){
         $this->results = $results;
         $this->limit = $limit;        
-        $this->currentPage = (is_numeric($currentPage) && $currentPage > 0) ? $currentPage : 1;
+        $this->currentPage = (is_numeric($currentPage) && $currentPage > 0) ? (int) $currentPage : 1;
         $this->getPages();
     }
 
     private function getPages(){
             $this->pages = $this->results > 0 ? ceil($this->results/ $this->limit) : 1;
 
-            // Verifica se a página atual não excede o número de páginas
+            // Verifica se a pÃ¡gina atual nÃ£o excede o nÃºmero de pÃ¡ginas
             $this->currentPage = $this->currentPage <= $this->pages ? $this->currentPage : $this->pages;    
         }
 

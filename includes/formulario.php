@@ -6,19 +6,19 @@
     </a>
 </section>
 
-<!--Texto dinâmico porque essa pagina pode ser utilizada para cadastrar ou editar uma vaga-->
+<!--Texto dinÃ¢mico porque essa pagina pode ser utilizada para cadastrar ou editar uma vaga-->
 <h2 class="mt-3"><?=TITLE?></h2>
 
 <form method="POST">
 
 <div class="form-group">
     <label>Titulo</label>                                <!--Se for editar, e existir um titulo-->
-    <input type="text" class="form-control" name="titulo" required value="<?=$obVaga->titulo?>">
+    <input type="text" class="form-control" name="titulo" required value="<?=htmlspecialchars((string) $obVaga->titulo, ENT_QUOTES, 'UTF-8')?>">
 </div>
 
 <div class="form-group">
-    <label>Descricao</label>                                  <!--Se for editar, e existir uma descrição-->
-    <textarea class="form-control" name="descricao" rows="5" required><?=$obVaga->descricao?></textarea>
+    <label>Descricao</label>                                  <!--Se for editar, e existir uma descriÃ§Ã£o-->
+    <textarea class="form-control" name="descricao" rows="5" required><?=htmlspecialchars((string) $obVaga->descricao, ENT_QUOTES, 'UTF-8')?></textarea>
 </div>
 
 <div class="form-group">

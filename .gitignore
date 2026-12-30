@@ -1,0 +1,5 @@
+# Dependências e arquivos locais
+.env
+.idea/
+.vscode/
+*.log
