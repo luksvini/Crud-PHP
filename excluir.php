@@ -7,7 +7,7 @@ include __DIR__.'/vendor/autoload.php';
 use \App\Entity\Vaga;
 
 
-// Verifica se existe um Id que vem da vaga, se n„o existir ou n„o for n˙merico
+// Verifica se existe um Id que vem da vaga, se n√£o existir ou n√£o for n√∫merico
 if(!isset($_GET['id']) || !is_numeric($_GET['id'])){
 
     // manda para o index com status de error
@@ -16,7 +16,7 @@ if(!isset($_GET['id']) || !is_numeric($_GET['id'])){
 }
 
 /* Cria uma instancia de classe Vaga e faz 
-Consulta se existe a vaga atr·ves do Id (utilizando o mÈtodo getVaga)
+Consulta se existe a vaga atr√°ves do Id (utilizando o m√©todo getVaga)
 */
 $obVaga = Vaga::getVaga($_GET['id']);
 
@@ -27,7 +27,7 @@ $obVaga = Vaga::getVaga($_GET['id']);
 // die();
  
 
-// Verifica se a vaga n„o for uma instancia da classe (o Id n„o existir) 
+// Verifica se a vaga n√£o for uma instancia da classe (o Id n√£o existir) 
 if(!$obVaga instanceof Vaga){
     // manda para o index com status de error
     header('location: index.php?status=error');
@@ -35,10 +35,10 @@ if(!$obVaga instanceof Vaga){
 
 }
 
-// Verifica se existe o bot„o de excluir
+// Verifica se existe o bot√£o de excluir
 if(isset($_POST['excluir'] )){
    
-    // Utiliza o mÈtodo de excluir
+    // Utiliza o m√©todo de excluir
     $obVaga -> excluir();
 
     // Manda para o index com status de success
@@ -49,7 +49,7 @@ if(isset($_POST['excluir'] )){
 }
 
 
-// Incluindo as paginas necess·rias
+// Incluindo as paginas necess√°rias
 include __DIR__.'/includes/header.php';
 include __DIR__.'/includes/confirmar_exclusao.php';
 include __DIR__.'/includes/footer.php';

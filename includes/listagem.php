@@ -1,20 +1,20 @@
 <?php 
 
- // Inicia uma v·riavel de mensagem vazia
+ // Inicia uma v√°riavel de mensagem vazia
 $mensagem ='';
 
-// Se tiver um status (uma aÁ„o tiver sido executada e voltado para o index )
+// Se tiver um status (uma a√ß√£o tiver sido executada e voltado para o index )
 if(isset($_GET['status'])){
 
     // Caso desse status ter sido success, vai imprimir uma mensagem na tela informando
     switch($_GET['status']){
         case 'success':
-            $mensagem = '<div class="alert alert-success">AÁ„o executada com sucesso! </div>';
+            $mensagem = '<div class="alert alert-success">A√ß√£o executada com sucesso! </div>';
             break;
 
             // Caso desse status ter sido error, vai imprimir uma mensagem na tela informando
         case 'error':
-            $mensagem = '<div class="alert alert-danger">AÁ„o n„o executada! </div>';
+            $mensagem = '<div class="alert alert-danger">A√ß√£o n√£o executada! </div>';
             break;
     }
 }
@@ -27,8 +27,8 @@ $resultados = '';
 foreach ($vagas as $vaga){
     $resultados .= '<tr>
     <td>'.$vaga->id.' </td>
-    <td>'.$vaga->titulo.' </td>
-    <td>'.$vaga->descricao.' </td>
+    <td>'.htmlspecialchars($vaga->titulo, ENT_QUOTES, 'UTF-8').' </td>
+    <td>'.htmlspecialchars($vaga->descricao, ENT_QUOTES, 'UTF-8').' </td>
     <td>'.($vaga->ativo == 's' ? 'Ativo' : 'Inativo' ).' </td>
     <td>'.date('d/m/Y  H:i', strtotime($vaga->data)).' </td>
     <td>
@@ -47,7 +47,7 @@ foreach ($vagas as $vaga){
     
 }
 
-// Verifica se existem vagas cadastradas         / Se n„o existirem, imprime uma mensagem falando que n„o existem
+// Verifica se existem vagas cadastradas         / Se n√£o existirem, imprime uma mensagem falando que n√£o existem
 $resultados = strlen($resultados) ? $resultados : '<tr> 
                                                         <td colspan="6" class="text-center">
                                                                 Nenhuma vaga encontrada!
@@ -61,13 +61,13 @@ unset($_GET['pagina']);
 $gets = http_build_query($_GET);
 
 
-// PaginaÁ„o                                                    
+// Pagina√ß√£o                                                    
 $paginacao = '';                           
 $paginas = $obPagination->getPagesArray(); 
 foreach($paginas as $key=>$pagina){
     $class = $pagina ['atual'] ? 'btn btn-primary' : 'btn btn-light';
     $paginacao .='<a href="?pagina='.$pagina['pagina'].'&'.$gets.'">
-                    <button type="button" class="btn'.$class.'">'.$pagina['pagina'].'</button>
+                    <button type="button" class="'.$class.'">'.$pagina['pagina'].'</button>
                 </a>';
 }
 
@@ -92,7 +92,7 @@ foreach($paginas as $key=>$pagina){
     <div class="row my-4">
         <div class="col">
         <label for="">Buscar por titulo</label>
-            <input type="text" name="busca" class="form-control" value="<?=$busca?>">
+            <input type="text" name="busca" class="form-control" value="<?=htmlspecialchars($busca, ENT_QUOTES, 'UTF-8')?>">
         </div>
 
         <div class="col"> 
@@ -118,16 +118,16 @@ foreach($paginas as $key=>$pagina){
         <thead>
             <tr>
                 <th>ID</th>
-                <th>TÌtulo</th>
-                <th>DescriÁ„o</th>
+                <th>T√≠tulo</th>
+                <th>Descri√ß√£o</th>
                 <th>Status</th>
                 <th>Data</th>
-                <th>AÁıes</th>
+                <th>A√ß√µes</th>
             </tr>
         </thead>
         <tbody>
 
-        <!-- Imprime os resultados se existirem, ou imprime a mensagem definida para caso n„o haja -->
+        <!-- Imprime os resultados se existirem, ou imprime a mensagem definida para caso n√£o haja -->
             <?=$resultados?>
 
         </tbody>

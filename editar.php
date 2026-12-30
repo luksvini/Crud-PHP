@@ -2,14 +2,14 @@
 
 include __DIR__.'/vendor/autoload.php';
 
-// Titulo de forma din‚mica porque a mesma p·gina pode ser utilizada por essa classe e cadastrar.php
+// Titulo de forma din√¢mica porque a mesma p√°gina pode ser utilizada por essa classe e cadastrar.php
 define('TITLE','Editar vaga');
 
 // Usando a classe Vaga
 use \App\Entity\Vaga;
 
 
-// Verifica se existe um Id que vem da vaga, se n„o existir ou n„o for n˙merico
+// Verifica se existe um Id que vem da vaga, se n√£o existir ou n√£o for n√∫merico
 if(!isset($_GET['id']) || !is_numeric($_GET['id'])){
 
     // manda para o index com status de error
@@ -18,7 +18,7 @@ if(!isset($_GET['id']) || !is_numeric($_GET['id'])){
 }
 
 /* Cria uma instancia de classe Vaga e faz 
-Consulta se existe a vaga atr·ves do Id (utilizando o mÈtodo getVaga)
+Consulta se existe a vaga atr√°ves do Id (utilizando o m√©todo getVaga)
 */
 $obVaga = Vaga::getVaga($_GET['id']);
 
@@ -29,7 +29,7 @@ $obVaga = Vaga::getVaga($_GET['id']);
 // die();
  
 
-// Verifica se a vaga n„o for uma instancia da classe (o Id n„o existir)
+// Verifica se a vaga n√£o for uma instancia da classe (o Id n√£o existir)
 if(!$obVaga instanceof Vaga){
     // manda para o index com status de error
     header('location: index.php?status=error');
@@ -38,15 +38,15 @@ if(!$obVaga instanceof Vaga){
 }
 
 
-// Verifica se os campos de titulo, descriÁ„o e ativo existem
+// Verifica se os campos de titulo, descri√ß√£o e ativo existem
 if(isset($_POST['titulo'], $_POST['descricao'], $_POST['ativo'] )){
     
     // Atualizando a vaga
     $obVaga ->titulo = $_POST['titulo'];
     $obVaga ->descricao = $_POST['descricao'];
-    $obVaga ->ativo = $_POST['ativo'];
+    $obVaga ->ativo = in_array($_POST['ativo'], ['s','n'], true) ? $_POST['ativo'] : 'n';
 
-    // MÈtodo para atualizar
+    // M√©todo para atualizar
     $obVaga -> atualizar();
     
 
@@ -58,7 +58,7 @@ if(isset($_POST['titulo'], $_POST['descricao'], $_POST['ativo'] )){
 
 }
 
-// Incluindo as paginas necess·rias
+// Incluindo as paginas necess√°rias
 include __DIR__.'/includes/header.php';
 include __DIR__.'/includes/formulario.php';
 include __DIR__.'/includes/footer.php';

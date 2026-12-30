@@ -2,7 +2,7 @@
 
 include __DIR__.'/vendor/autoload.php';
 
-// Titulo de forma din‚mica porque a mesma p·gina pode ser utilizada por essa classe e editar.php
+// Titulo de forma din√¢mica porque a mesma p√°gina pode ser utilizada por essa classe e editar.php
 define('TITLE','Cadastrar vaga');
 
 // Usando a classe Vaga
@@ -13,13 +13,13 @@ use \App\Entity\Vaga;
 $obVaga = new Vaga();
 
 
-//  Verificando se existe alguma informaÁ„o nos campos
+//  Verificando se existe alguma informa√ß√£o nos campos
 if(isset($_POST['titulo'], $_POST['descricao'], $_POST['ativo'] )){
     $obVaga ->titulo = $_POST['titulo'];
     $obVaga ->descricao = $_POST['descricao'];
-    $obVaga ->ativo = $_POST['ativo'];
+    $obVaga ->ativo = in_array($_POST['ativo'], ['s','n'], true) ? $_POST['ativo'] : 'n';
 
-    // Se sim, utiliza o mÈtodo de cadastrar
+    // Se sim, utiliza o m√©todo de cadastrar
     $obVaga -> cadastrar();
 
     // Manda para o header  com status de succes
@@ -30,7 +30,7 @@ if(isset($_POST['titulo'], $_POST['descricao'], $_POST['ativo'] )){
 }
 
 
-// Incluindo as paginas necess·rias
+// Incluindo as paginas necess√°rias
 include __DIR__.'/includes/header.php';
 include __DIR__.'/includes/formulario.php';
 include __DIR__.'/includes/footer.php';

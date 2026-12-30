@@ -17,7 +17,7 @@ class Vaga implements  Implementacao {
     public $data;
 
 
-    // Método responsável por cadastrar uma nova vaga no banco
+    // MÃ©todo responsÃ¡vel por cadastrar uma nova vaga no banco
     public function cadastrar(){
         //DEFINIR A DATA
         $this->data = date('Y-m-d H:i:s');
@@ -36,53 +36,53 @@ class Vaga implements  Implementacao {
           
         }
 
-        // Método responsável por excluir a vaga no banco
+        // MÃ©todo responsÃ¡vel por excluir a vaga no banco
         public function excluir(){
-            // Retorna a criação de um objeto Database utilizando o método delete
-            return (new Database('vagas'))->delete('id = '. $this->id);
+            // Retorna a criaÃ§Ã£o de um objeto Database utilizando o mÃ©todo delete
+            return (new Database('vagas'))->delete('id = ?', [$this->id]);
         }
         
      
-        // Metódo responsável por atualizar a vaga no banco 
+        // MetÃ³do responsÃ¡vel por atualizar a vaga no banco 
         public function atualizar(){
-            // Retorna a criação de um objeto Database utilizando o método update
-            return (new Database('vagas'))->update('id = '. $this->id, [
+            // Retorna a criaÃ§Ã£o de um objeto Database utilizando o mÃ©todo update
+            return (new Database('vagas'))->update('id = ?', [
                                             'titulo' => $this->titulo,
                                             'descricao'=>$this->descricao,
                                             'ativo'=>$this->ativo,
                                             'data'=>$this->data,
 
-                                             ]);
+                                             ], [$this->id]);
 
     
         }
 
 
-    //  Método responsável por obter as vagas do banco de dados
-    public static function getVagas($where = null, $order = null, $limit = null){
+    //  MÃ©todo responsÃ¡vel por obter as vagas do banco de dados
+    public static function getVagas($where = null, $order = null, $limit = null, $params = []){
 
-        // Retorna a criação de um objeto Database utilizando o método select
-        return (new Database('vagas'))->select($where,$order,$limit)
+        // Retorna a criaÃ§Ã£o de um objeto Database utilizando o mÃ©todo select
+        return (new Database('vagas'))->select($where, $order, $limit, '*', $params)
                                     
                                   ->fetchAll(PDO::FETCH_CLASS,self::class);
                                   
     }
 
-    //  Método responsável por obter a quantidade das vagas do banco de dados
-    public static function getQtdVagas($where = null){
+    //  MÃ©todo responsÃ¡vel por obter a quantidade das vagas do banco de dados
+    public static function getQtdVagas($where = null, $params = []){
 
-    // Retorna a criação de um objeto Database utilizando o método select
-    return (new Database('vagas'))->select($where, null, null, 'COUNT(*) as qtd')
+    // Retorna a criaÃ§Ã£o de um objeto Database utilizando o mÃ©todo select
+    return (new Database('vagas'))->select($where, null, null, 'COUNT(*) as qtd', $params)
                                 
                               ->fetchObject()
                               ->qtd;
                               
 }
 
-   //  Método responsável por buscar uma vaga com base em seu Id
+   //  MÃ©todo responsÃ¡vel por buscar uma vaga com base em seu Id
     public static function getVaga($id){
-        // Retorna a criação de um objeto Database utilizando o método select utilizando o id
-        return (new Database('vagas'))->select(' id = ' .$id )
+        // Retorna a criaÃ§Ã£o de um objeto Database utilizando o mÃ©todo select utilizando o id
+        return (new Database('vagas'))->select('id = ?', null, null, '*', [$id])
                                     ->fetchObject(self::class);
 
     }
